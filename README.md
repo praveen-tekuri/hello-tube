@@ -5,3 +5,6 @@
 - Header
 - Sidebar
 - Main 
+## 2. Store setup
+- Global State
+- Menu Open/Close

@@ -1,5 +1,10 @@
+import { useSelector } from "react-redux"
 
 const Sidebar = () => {
+  const isMenuOpen = useSelector((store) => store.app.isMenuOpen);
+  
+  if(!isMenuOpen) return null;
+
   return (
     <aside className="sidebar">
         <ul>

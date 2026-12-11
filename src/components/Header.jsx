@@ -2,13 +2,17 @@ import { CiSearch } from "react-icons/ci"
 import { FaRegUserCircle } from "react-icons/fa"
 import { ImYoutube2 } from "react-icons/im"
 import { RxHamburgerMenu } from "react-icons/rx"
+import { useDispatch } from "react-redux"
+import { toggleMenu } from "../store/appSlice"
 
 const Header = () => {
+  const dispatch = useDispatch();
+  const handleMenuToggle = () => dispatch(toggleMenu());
   return (
     <header className="header">
         <div className="header__left-icons">
             <div className="header__menu-icon">
-                <RxHamburgerMenu size={32} />
+                <RxHamburgerMenu onClick={() => handleMenuToggle()} size={32} />
             </div>
             <div className="header__youtube-logo">
                 <ImYoutube2 className="icon"/>

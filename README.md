@@ -8,3 +8,5 @@
 ## 2. Store setup
 - Global State
 - Menu Open/Close
+## 3. Buttons list
+- Top Buttons

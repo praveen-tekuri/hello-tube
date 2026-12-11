@@ -1,4 +1,6 @@
 $primary-bg-color: #f0f0f0;
+$color-black: #000000;
+$color-white: #ffffff;
 
 *{
     box-sizing: border-box;
@@ -94,5 +96,19 @@ body {
 .main{
     grid-area: main;
     overflow-y: auto;
+    .buttons-list{
+        display: flex;
+        gap: 1rem;
+        button{
+            background-color: $primary-bg-color;
+            color: $color-black;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border: 0;
+            border-radius: 0.5rem;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+    }
 }
 

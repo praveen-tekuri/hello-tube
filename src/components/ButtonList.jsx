@@ -1,7 +1,12 @@
+import Button from "./Button";
+
+const buttons = ["all", "music", "sports", "gaming", "news", "movies", "fashion", "learning", "live"];
 
 const ButtonList = () => {
   return (
-    <div>ButtonList</div>
+    <div className="buttons-list">
+        {buttons.map((button) => <Button name={button}/>)}
+    </div>
   )
 }
 

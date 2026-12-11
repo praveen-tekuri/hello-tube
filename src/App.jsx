@@ -1,9 +1,12 @@
+import Body from "./components/Body";
+import Header from "./components/Header";
 import "./styles/main.scss";
 
 function App() {
   return (
-    <div className="card">
-      <h1>Hello Tube</h1>
+    <div className="app">
+        <Header/>
+        <Body/>
     </div>
   )
 }

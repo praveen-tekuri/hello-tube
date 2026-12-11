@@ -2,4 +2,97 @@ $primary-bg-color: #f0f0f0;
 
 *{
     box-sizing: border-box;
+    font-family:Arial, Helvetica, sans-serif;
 }
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-size: 1.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.app{
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "aside main";
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: 240px minmax(0, 1fr);
+    height: 100vh;
+    gap: 2rem;
+}
+.header{
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid $primary-bg-color;
+    gap: 1.6rem;
+    width: 100%;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    &__left-icons{
+        display: flex;
+        width: 10%;
+        justify-content: space-between;
+    }
+    &__youtube-logo{
+        font-size: 9rem; 
+        display: inline-flex;
+        align-items: center;
+        height: 0.38em;
+        overflow: hidden;
+        color: #ff0000;
+        flex-shrink: 0;
+        .icon{
+             display: block;
+             flex-shrink: 0;
+        }
+    }
+    &__search-field{
+        width: 70%;
+        .input-field{
+            position: relative;
+            width: 60%;
+            margin: 0 auto;
+            input{
+                width: 100%;
+                border-radius: 2rem;
+                padding: 1rem 1.5rem;
+                border: 2px solid $primary-bg-color;
+                font-weight: 600;
+            }
+            .search-icon{
+                position: absolute;
+                top: 1rem;
+                right: 1.5rem;
+            }
+        }
+    }
+    &__user-menu{
+        flex: 1;
+        min-width: 0;
+        margin-left: auto;
+        text-align: right;
+    }
+}
+.sidebar{
+    grid-area: aside;
+    overflow-y: auto;
+    padding-left: 2rem;
+    ul{
+        list-style: none;
+        padding: 0;
+        li{
+            margin-bottom: 1rem;
+        }
+    }
+}
+.main{
+    grid-area: main;
+    overflow-y: auto;
+}
+

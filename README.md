@@ -6,7 +6,12 @@
 - Sidebar
 - Main 
 ## 2. Store setup
+- npm install @reduxjs/toolkit react-redux
 - Global State
 - Menu Open/Close
 ## 3. Buttons list
 - Top Buttons
+## 4. Get Youtube API
+- Fetch Youtube API
+- Store API keys securely
+- Render Video Cards

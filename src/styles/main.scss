@@ -96,6 +96,7 @@ body {
 .main{
     grid-area: main;
     overflow-y: auto;
+    padding-right: 2rem;
     .buttons-list{
         display: flex;
         gap: 1rem;
@@ -108,6 +109,21 @@ body {
             border-radius: 0.5rem;
             font-size: 1.6rem;
             cursor: pointer;
+        }
+    }
+    .video-container{
+        display: flex;
+        width: 100%;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+        .video{
+            width: calc((100% - 4.5rem)/4);
+            &__media{
+                img{
+                    width: 100%;
+                }
+            }
         }
     }
 }

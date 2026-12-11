@@ -5,7 +5,7 @@ const buttons = ["all", "music", "sports", "gaming", "news", "movies", "fashion"
 const ButtonList = () => {
   return (
     <div className="buttons-list">
-        {buttons.map((button) => <Button name={button}/>)}
+        {buttons.map((button) => <Button key={button} name={button}/>)}
     </div>
   )
 }

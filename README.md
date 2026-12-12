@@ -23,3 +23,4 @@
 - Show Suggestions on Search
     - focus / blur
 - Debouncing
+## 7. Cache API response

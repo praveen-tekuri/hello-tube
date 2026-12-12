@@ -2,11 +2,12 @@ import { CiSearch } from "react-icons/ci"
 import { FaRegUserCircle } from "react-icons/fa"
 import { ImYoutube2 } from "react-icons/im"
 import { RxHamburgerMenu } from "react-icons/rx"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { toggleMenu } from "../store/appSlice"
 import { useEffect, useState } from "react"
 import { YOUTUBE_SUGGESTIONS_API } from "../utils/constants"
 import SearchSuggestions from "./SearchSuggestions"
+import { updateCache } from "../store/cacheSlice"
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -14,20 +15,33 @@ const Header = () => {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
-
+  const cacheResult = useSelector((store) => store.cache);
+  
   const getSuggestions = async () => {
     try {
         const resp = await fetch(YOUTUBE_SUGGESTIONS_API + query);
         if(!resp.ok) throw new Error(`Failed to get suggestions , ${resp.status}`)
         const json = await resp.json();
         setSuggestions(json[1]);
+
+        //update cache
+        dispatch(updateCache({
+            [query]: json[1],
+        }))
     } catch (error) {
         console.log(error)
     }
   }
 
   useEffect(() => {
-    const timer = setTimeout(() => getSuggestions(), 200);
+    const timer = setTimeout(() => {
+        // If the search is cached, then return from cache, else make an API call
+        if(cacheResult[query]){
+            setSuggestions(cacheResult[query])
+        }else{
+            getSuggestions()
+        }
+    }, 200);
     return () => clearTimeout(timer);
   },[query])
 

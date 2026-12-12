@@ -27,3 +27,6 @@
 ## 8. Comments
 - Nested Comments
 - Recursion
+## 9. Live Chat
+- Long Polling
+- if chat message length is 10, then keep only the latest 10 messages

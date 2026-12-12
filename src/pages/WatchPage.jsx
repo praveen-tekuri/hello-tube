@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom"
 import { closeMenu } from "../store/appSlice";
 import Suggestions from "../components/Suggestions";
 import CommentsContainer from "../components/CommentsContainer";
+import LiveChat from "../components/LiveChat";
 
 const WatchPage = () => {
   const [searchParams] = useSearchParams();
@@ -30,6 +31,7 @@ const WatchPage = () => {
                 </div>
             </div>
             <aside className="watch-page__suggestions">
+                <LiveChat/>
                 <Suggestions/>
             </aside>
       </div>

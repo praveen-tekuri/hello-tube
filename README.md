@@ -19,3 +19,7 @@
 - npm install react-router-dom
 - iframe
 - useSearchParams
+## 6 . Search functionality
+- Show Suggestions on Search
+    - focus / blur
+- Debouncing

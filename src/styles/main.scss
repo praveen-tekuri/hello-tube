@@ -155,5 +155,20 @@ body {
         flex: 1;
         min-width: 0;
     }
+    &__comments{
+        .user-details{
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            img{
+                width: 6rem;
+                height: 6rem;
+                border-radius: 50%;
+            }
+        }
+        .replies{
+            margin-left: 3rem;
+        }
+    }
 }
 

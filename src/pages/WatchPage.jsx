@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { useSearchParams } from "react-router-dom"
 import { closeMenu } from "../store/appSlice";
 import Suggestions from "../components/Suggestions";
+import CommentsContainer from "../components/CommentsContainer";
 
 const WatchPage = () => {
   const [searchParams] = useSearchParams();
@@ -23,6 +24,9 @@ const WatchPage = () => {
                         referrerPolicy="strict-origin-when-cross-origin" 
                         allowFullScreen>
                     </iframe>
+                </div>
+                <div className="watch-page__comments">
+                    <CommentsContainer/>
                 </div>
             </div>
             <aside className="watch-page__suggestions">

@@ -1,12 +1,12 @@
-import Main from "./Main"
+import { Outlet } from "react-router-dom"
 import Sidebar from "./Sidebar"
 
 const Body = () => {
   return (
-    <>
+    <div className="body">
         <Sidebar/>
-        <Main/>
-    </>
+        <Outlet/>
+    </div>
   )
 }
 

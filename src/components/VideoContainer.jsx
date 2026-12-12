@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { YOUTUBE_VIDEOS_API } from "../utils/constants";
 import VideoCard from "./VideoCard";
+import { Link } from "react-router-dom";
 const API_KEY = import.meta.env.VITE_YOUTUBE_VIDEOS_API_KEY;
 
 const VideoContainer = () => {
@@ -23,8 +24,6 @@ const VideoContainer = () => {
     }
   }
 
-  console.log(videos);
-
   useEffect(() => {
     fetchVideos();
   },[])
@@ -33,7 +32,7 @@ const VideoContainer = () => {
 
   return (
     <div className="video-container">
-      {videos.map((video) => <VideoCard key={video.id} info={video}/>)}
+      {videos.map((video) => <Link className="video" to={`/watch?v=${video.id}`} key={video.id}><VideoCard info={video}/></Link>)}
     </div>
   )
 }

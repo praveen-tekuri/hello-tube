@@ -3,7 +3,7 @@ const VideoCard = ({info}) => {
     const {title, channelTitle, thumbnails} = info.snippet;
     const {viewCount, likeCount} = info.statistics;
   return (
-    <div className="video">
+    <>
         <div className="video__media">
             <img src={thumbnails?.high?.url} alt={title} />
         </div>
@@ -15,7 +15,7 @@ const VideoCard = ({info}) => {
                  <span>Likes: {likeCount}</span>
             </div>
         </div>
-    </div>
+    </>
   )
 }
 

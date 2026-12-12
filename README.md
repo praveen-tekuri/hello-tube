@@ -15,3 +15,7 @@
 - Fetch Youtube API
 - Store API keys securely
 - Render Video Cards
+## 5. Watch Page
+- npm install react-router-dom
+- iframe
+- useSearchParams
